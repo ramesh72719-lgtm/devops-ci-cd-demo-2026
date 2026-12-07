@@ -1,0 +1,48 @@
+name: DevOps CI-CD Testing
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      result:
+        description: Select pipeline result
+        required: true
+        default: success
+        type: choice
+        options:
+          - success
+          - failure
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Build Application
+        run: |
+          echo "Building application..."
+          sleep 5
+          echo "Build successful"
+
+      - name: Unit Testing
+        run: |
+          echo "Running unit tests..."
+          sleep 5
+
+      - name: Integration Testing
+        run: |
+          echo "Running integration tests..."
+          sleep 5
+
+      - name: Check Pipeline Result
+        run: |
+          if [ "${{ inputs.result }}" = "failure" ]; then
+            echo "ERROR: Integration test failed"
+            exit 1
+          fi
+          echo "All tests passed"
+
+      - name: Deployment
+        run: |
+          echo "Deployment simulation successful"
+          sleep 5
